@@ -3,5 +3,6 @@ deps/
 __pycache__/
 *.py[cod]
 *.log
-results/
+/results/*
+!/results/ami_ihm_test_turbo_offset0_limit0.json
 .ipynb_checkpoints/
