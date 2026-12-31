@@ -4,7 +4,7 @@ Mở `Whisper_CD_AMI_Kaggle.ipynb` trên Kaggle. Bật Internet và Accelerator 
 
 Mặc định `LIMIT=20` để chạy pilot 20 dòng đầu trên AMI `ihm/test`. Đặt `LIMIT=0` để chạy toàn bộ phần test. Đây là đánh giá trên utterance đã được cắt sẵn, không phải audio cuộc họp dài nguyên vẹn. Các utterance chạy độc lập, không dùng ngữ cảnh giữa các dòng. Với utterance ngắn hơn 7 giây, implementation chính thức tính dịch thời gian theo modulo độ dài audio: khác thiết lập long-form của bài báo.
 
-So sánh ghép cặp dùng cùng model và audio, `language=en`, greedy (`temperature=0`, beam size 1), alpha=1, tau=1, SNR=10 dB, shift=7 giây, seed=42. Dataset revision cố định `46f28f2503e2ec48f8867a84eef356c70476beab` và kiểm tra revision của audio. Điểm WER được gộp từ tổng substitutions/deletions/insertions và tổng từ reference sau EnglishTextNormalizer của repo; reference rỗng vẫn được giữ để tính insertion. Không dùng kết quả test để điều chỉnh alpha.
+So sánh AMI dùng cùng model và audio, `language=en`, `temperature=0`, `beam_size=1`, alpha=1, tau=1, SNR=10 dB, shift=7 giây, seed=42. **Đính chính:** `beam_size=1` chọn `BeamSearchDecoder` kích thước 1 trong code Whisper, không phải `GreedyDecoder` như mô tả trước đây; kết quả AMI vẫn là số liệu đã đo với cấu hình đó. Dataset revision cố định `46f28f2503e2ec48f8867a84eef356c70476beab` và kiểm tra revision của audio. Điểm WER được gộp từ tổng substitutions/deletions/insertions và tổng từ reference sau EnglishTextNormalizer của repo; reference rỗng vẫn được giữ để tính insertion. Không dùng kết quả test để điều chỉnh alpha.
 
 Kết quả JSON trong `/kaggle/working/Whisper-CD-AMI/results/` được lưu sau mỗi cặp inference, gồm audio ID, checksum, reference, hai hypothesis, số lỗi và thời gian. Nếu gặp lỗi kết nối, chạy lại cell với cùng cấu hình để resume. Kaggle không giữ working directory giữa các phiên: lưu file JSON thành Output hoặc tải về rồi đưa lại đúng đường dẫn trước khi resume.
 
@@ -29,3 +29,18 @@ Với cấu hình này, Whisper-CD tăng WER khoảng 1,86 điểm phần trăm 
 - [Notebook Kaggle đã chạy](runs/ami_ihm_test_turbo_full_kaggle.ipynb)
 
 Số mẫu và WER được kiểm tra lại từ các bản ghi trong JSON; `status=complete`, 12.643 chỉ số dòng duy nhất và không có mẫu bị bỏ qua. Thời gian chỉ gồm inference theo cách đo trong script, không gồm tải model và audio.
+
+
+## Buckeye: thí nghiệm Kaggle T4
+
+- Notebook tự chứa: [`Whisper_CD_Buckeye_Kaggle.ipynb`](Whisper_CD_Buckeye_Kaggle.ipynb).
+- Mã đánh giá: [`evaluate_buckeye.py`](evaluate_buckeye.py).
+- Dữ liệu: [`alexwengg/buckeye`](https://huggingface.co/datasets/alexwengg/buckeye), manifest revision `81e7fc944f495d5badd226b3fc7cd2697b654ece`, 2.478 mẫu; kiểm tra SHA-256 manifest trước khi chạy. Dataset không cung cấp split test riêng.
+
+Import notebook vào Kaggle, bật Internet và T4, chạy các cell từ trên xuống. `LIMIT=0` (mặc định) chạy toàn bộ manifest; dùng `LIMIT=20` cho smoke test không đại diện. Giữ `alpha=1.0`, `tau=1.0`, SNR 10 dB, shift 7 giây, seed 42. Hai phương pháp chạy ghép cặp trên cùng audio và Whisper Large-v3-Turbo, `temperature=0`, **không đặt beam_size**, do đó sử dụng `GreedyDecoder`. Điều này khác decoder kích thước beam 1 của thí nghiệm AMI ở trên; không xem hai bảng là so sánh có kiểm soát hoàn toàn.
+
+Mỗi cặp transcript được ghi ngay vào checkpoint `.jsonl`; summary `.summary.json` chứa WER corpus và tổng thời gian inference. Tải cả hai file từ các link ở cell cuối trước khi kết thúc session. Nếu Kaggle reset, đưa JSONL vào Kaggle Input và điền `RESTORE_CHECKPOINT` trong cell cấu hình. Resume yêu cầu cùng cấu hình, phiên bản phần mềm và loại GPU. Khi dòng cuối bị gián đoạn, script lưu bản gốc `.bak` rồi bỏ phần dòng chưa hoàn tất; các lỗi ở dòng trước sẽ dừng để kiểm tra.
+
+Transcript chuẩn hóa bằng `whisper_cd.evaluation.normalize`; WER tổng hợp từ substitutions, deletions và insertions chia tổng số từ reference, kể cả insertion khi normalized reference rỗng. Thời gian chỉ gồm inference, không gồm tải model hoặc audio. Manifest và WAV của một số mẫu chênh khoảng 0,2 giây; kết quả ghi cả thời lượng manifest và WAV. Các đoạn được xử lý độc lập, nên kết quả không đánh giá việc truyền ngữ cảnh giữa các đoạn dài. Tham khảo giấy phép phi thương mại của dataset trước khi sử dụng.
+
+Đã kiểm thử CPU bằng model `tiny` trên 3 WAV thật, không phải kết quả Whisper turbo trên T4. Chưa chạy đầy đủ 2.478 mẫu trên Kaggle.
