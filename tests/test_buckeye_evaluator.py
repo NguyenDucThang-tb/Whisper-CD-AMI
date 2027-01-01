@@ -51,3 +51,20 @@ def test_notebook_embeds_current_evaluator():
     cell = ast.parse("".join(notebook["cells"][5]["source"]))
     assignment = next(n for n in cell.body if isinstance(n, ast.Assign) and any(isinstance(t, ast.Name) and t.id == "source" for t in n.targets))
     assert ast.literal_eval(assignment.value) == (root / "evaluate_buckeye.py").read_text()
+
+
+def test_skipped_and_previous_mismatch_are_excluded_but_auditable(tmp_path):
+    c = {"duration_tolerance_seconds": 0.5}
+    scores = {"hits": 8, "substitutions": 1, "deletions": 1, "insertions": 0, "seconds": 1}
+    valid = {"id": "valid", "speaker": "s1", "duration_seconds": 4, "manifest_duration_seconds": 4.2, "baseline": scores, "cd": scores}
+    mismatch = {"id": "truncated", "speaker": "s1", "duration_seconds": 11, "manifest_duration_seconds": 24, "baseline": scores, "cd": scores}
+    skipped = {"id": "empty", "speaker": "s1", "duration_seconds": 0, "manifest_duration_seconds": 17, "reason": "empty_wav_zero_samples", "_checkpoint_type": "skipped"}
+    result = task.summarize([valid, mismatch, skipped], c, 3)
+    assert result["status"] == "complete"
+    assert (result["processed_samples"], result["scored_samples"], result["valid_scored_samples"], result["skipped_samples"]) == (3, 2, 1, 1)
+    assert result["excluded_duration_mismatch_ids"] == ["truncated"]
+    assert result["methods"]["baseline"]["reference_words"] == 10
+    assert result["methods_all_scored"]["baseline"]["reference_words"] == 20
+    p = tmp_path / "run.jsonl"
+    p.write_text(json.dumps({"type": "config", "config": c}) + "\n" + json.dumps({"type": "skipped", "row": {k:v for k,v in skipped.items() if k != "_checkpoint_type"}}) + "\n")
+    assert task.read_checkpoint(p, c, [{"id": "empty"}])[0]["_checkpoint_type"] == "skipped"

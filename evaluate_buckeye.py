@@ -122,15 +122,24 @@ def read_checkpoint(path: Path, config: dict, selected: list[dict]) -> list[dict
                 value = json.loads(line)
             except json.JSONDecodeError as exc:
                 raise ValueError(f"Invalid checkpoint line {line_number}; preserve it for inspection") from exc
-            if value.get("type") != "result":
+            kind = value.get("type")
+            if kind not in ("result", "skipped"):
                 raise ValueError(f"Unexpected checkpoint line {line_number}")
-            rows.append(value["row"])
+            row = value["row"]
+            if kind == "skipped":
+                row = {**row, "_checkpoint_type": "skipped"}
+            rows.append(row)
     if len(rows) > len(selected) or any(row["id"] != sample["id"] for row, sample in zip(rows, selected)):
         raise ValueError("Checkpoint rows do not match the selected manifest prefix")
     return rows
 
 
-def summarize(rows: list[dict], config: dict, expected: int) -> dict:
+def duration_mismatch(row: dict, tolerance: float) -> bool:
+    return ("manifest_duration_seconds" in row and
+            abs(row["duration_seconds"] - row["manifest_duration_seconds"]) > tolerance)
+
+
+def metric_totals(rows: list[dict]) -> dict:
     result = {}
     for method in ("baseline", "cd"):
         counts = {key: sum(row[method][key] for row in rows) for key in ("substitutions", "deletions", "insertions", "hits")}
@@ -142,17 +151,34 @@ def summarize(rows: list[dict], config: dict, expected: int) -> dict:
             "wer": errors / words if words else None,
             "total_inference_seconds": sum(row[method]["seconds"] for row in rows),
         }
-    durations = [row["duration_seconds"] for row in rows]
+    return result
+
+
+def summarize(rows: list[dict], config: dict, expected: int) -> dict:
+    tolerance = config.get("duration_tolerance_seconds", 0.5)
+    scored = [row for row in rows if row.get("_checkpoint_type") != "skipped"]
+    skipped = [row for row in rows if row.get("_checkpoint_type") == "skipped"]
+    suspect = [row for row in scored if duration_mismatch(row, tolerance)]
+    valid = [row for row in scored if not duration_mismatch(row, tolerance)]
+    durations = [row["duration_seconds"] for row in valid]
     return {
         "status": "complete" if len(rows) == expected else "partial",
         "scope": "presegmented Buckeye utterances, decoded independently; not long-form",
         "config": config,
         "expected_samples": expected,
-        "scored_samples": len(rows),
-        "speakers_scored": len({row["speaker"] for row in rows}),
+        "processed_samples": len(rows),
+        "scored_samples": len(scored),
+        "valid_scored_samples": len(valid),
+        "skipped_samples": len(skipped),
+        "excluded_duration_mismatch_samples": len(suspect),
+        "excluded_duration_mismatch_ids": [row["id"] for row in suspect],
+        "skipped": [{"id": row["id"], "reason": row["reason"]} for row in skipped],
+        "speakers_scored": len({row["speaker"] for row in valid}),
         "audio_seconds": sum(durations),
-        "mean_duration_seconds": sum(durations) / len(rows) if rows else None,
-        "methods": result,
+        "mean_duration_seconds": sum(durations) / len(valid) if valid else None,
+        "methods": metric_totals(valid),
+        "methods_all_scored": metric_totals(scored),
+        "metric_definition": "methods excludes scored audio with |WAV duration - manifest duration| > tolerance; methods_all_scored includes them. Skipped samples are excluded from both.",
     }
 
 
@@ -200,12 +226,25 @@ def main() -> None:
         sample = selected[i]
         raw = download(BASE_URL + urllib.parse.quote(sample["audio"], safe="/"))
         audio, sample_rate = sf.read(io.BytesIO(raw), dtype="float32")
-        if sample_rate != 16000 or audio.ndim != 1 or len(audio) == 0 or not np.isfinite(audio).all():
+        if sample_rate != 16000 or audio.ndim != 1 or not np.isfinite(audio).all():
             raise ValueError(f"Invalid mono 16kHz waveform: {sample['id']}")
         duration = len(audio) / sample_rate
-        if not math.isclose(duration, float(sample["duration_s"]), abs_tol=0.5):
-            print(f"Cảnh báo: thời lượng WAV khác manifest trên 0,5 giây: {sample['id']}", flush=True)
         row = {"index": args.offset + i, "id": sample["id"], "speaker": sample["speaker"], "audio_path": sample["audio"], "audio_sha256": file_sha(raw), "duration_seconds": duration, "manifest_duration_seconds": float(sample["duration_s"]), "reference": sample["transcript"]}
+        reason = None
+        if len(audio) == 0:
+            reason = "empty_wav_zero_samples"
+        elif not math.isclose(duration, float(sample["duration_s"]), abs_tol=config["duration_tolerance_seconds"]):
+            reason = "duration_mismatch_over_tolerance"
+        if reason:
+            row["reason"] = reason
+            with checkpoint.open("a", encoding="utf-8") as f:
+                f.write(json.dumps({"type": "skipped", "row": row}, ensure_ascii=False) + "\n")
+                f.flush()
+                os.fsync(f.fileno())
+            rows.append({**row, "_checkpoint_type": "skipped"})
+            write_summary(summary_file, summarize(rows, config, len(selected)))
+            print(f"[{len(rows)}/{len(selected)}] BỎ QUA {sample['id']}: {reason}", flush=True)
+            continue
         for name, fn in (("baseline", whisper.transcribe), ("cd", whisper_cd.transcribe)):
             torch.manual_seed(42)
             if args.device.startswith("cuda"):

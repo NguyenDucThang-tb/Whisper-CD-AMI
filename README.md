@@ -44,3 +44,11 @@ Mỗi cặp transcript được ghi ngay vào checkpoint `.jsonl`; summary `.sum
 Transcript chuẩn hóa bằng `whisper_cd.evaluation.normalize`; WER tổng hợp từ substitutions, deletions và insertions chia tổng số từ reference, kể cả insertion khi normalized reference rỗng. Thời gian chỉ gồm inference, không gồm tải model hoặc audio. Manifest và WAV của một số mẫu chênh khoảng 0,2 giây; kết quả ghi cả thời lượng manifest và WAV. Các đoạn được xử lý độc lập, nên kết quả không đánh giá việc truyền ngữ cảnh giữa các đoạn dài. Tham khảo giấy phép phi thương mại của dataset trước khi sử dụng.
 
 Đã kiểm thử CPU bằng model `tiny` trên 3 WAV thật, không phải kết quả Whisper turbo trên T4. Chưa chạy đầy đủ 2.478 mẫu trên Kaggle.
+
+### Xử lý audio không hợp lệ và checkpoint cũ
+
+Revision Buckeye hiện tại có `s1901b_020.wav` là WAV rỗng (0 mẫu), dù manifest ghi 17,05 giây. Mẫu `s1901b_019` đã được chấm trong checkpoint cũ có WAV khoảng 11,16 giây trong khi manifest ghi 24,69 giây; chưa xác định được nguyên nhân lệch. Hai file này không nên âm thầm được xem là dữ liệu hợp lệ.
+
+Code mới tương thích checkpoint cũ. Nó ghi `skipped` khi WAV rỗng hoặc thời lượng WAV lệch manifest quá 0,5 giây; lỗi tải mạng hoặc định dạng sai khác vẫn dừng để kiểm tra. Một mẫu đã chấm trong checkpoint cũ có thời lượng lệch ngưỡng sẽ được giữ nguyên trong JSONL nhưng loại khỏi WER ở `methods` và liệt kê trong `excluded_duration_mismatch_ids`. `methods_all_scored` giữ WER của tất cả các mẫu từng được chấm, kể cả mẫu nghi vấn; không bao gồm mẫu không thể chấm. Ngưỡng thời lượng là kiểm tra chất lượng thận trọng, không chứng minh transcript sai.
+
+`status=complete` nghĩa là đã xử lý hết manifest; xem thêm `processed_samples`, `scored_samples`, `valid_scored_samples`, `skipped_samples` và các ID bị loại. Dùng cùng một tập hợp mẫu khi so sánh baseline và CD.
