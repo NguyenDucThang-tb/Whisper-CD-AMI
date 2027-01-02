@@ -1,0 +1,902 @@
+{
+  "dataset": "distil-whisper/earnings22",
+  "revision": "0a034f9ed86d33a3859d9025d3e621cf243773ab",
+  "config": "full",
+  "split": "test",
+  "source_note": "file_length is source metadata in seconds; full original recordings, no audio or transcripts stored here",
+  "rows": [
+    {
+      "shard": "full/test-00000-of-00004-4541e1972fe3ed48.parquet",
+      "row": 0,
+      "file_id": "4468679",
+      "file_length": "3300",
+      "sampling_rate": "16000"
+    },
+    {
+      "shard": "full/test-00000-of-00004-4541e1972fe3ed48.parquet",
+      "row": 1,
+      "file_id": "4468919",
+      "file_length": "1214",
+      "sampling_rate": "22050"
+    },
+    {
+      "shard": "full/test-00000-of-00004-4541e1972fe3ed48.parquet",
+      "row": 2,
+      "file_id": "4469528",
+      "file_length": "1671",
+      "sampling_rate": "24000"
+    },
+    {
+      "shard": "full/test-00000-of-00004-4541e1972fe3ed48.parquet",
+      "row": 3,
+      "file_id": "4470290",
+      "file_length": "1627",
+      "sampling_rate": "24000"
+    },
+    {
+      "shard": "full/test-00000-of-00004-4541e1972fe3ed48.parquet",
+      "row": 4,
+      "file_id": "4470595",
+      "file_length": "3961",
+      "sampling_rate": "16000"
+    },
+    {
+      "shard": "full/test-00000-of-00004-4541e1972fe3ed48.parquet",
+      "row": 5,
+      "file_id": "4481952",
+      "file_length": "3710",
+      "sampling_rate": "24000"
+    },
+    {
+      "shard": "full/test-00000-of-00004-4541e1972fe3ed48.parquet",
+      "row": 6,
+      "file_id": "4482383",
+      "file_length": "3472",
+      "sampling_rate": "24000"
+    },
+    {
+      "shard": "full/test-00000-of-00004-4541e1972fe3ed48.parquet",
+      "row": 7,
+      "file_id": "4482968",
+      "file_length": "1344",
+      "sampling_rate": "16000"
+    },
+    {
+      "shard": "full/test-00000-of-00004-4541e1972fe3ed48.parquet",
+      "row": 8,
+      "file_id": "4482976",
+      "file_length": "2598",
+      "sampling_rate": "16000"
+    },
+    {
+      "shard": "full/test-00000-of-00004-4541e1972fe3ed48.parquet",
+      "row": 9,
+      "file_id": "4482983",
+      "file_length": "3829",
+      "sampling_rate": "16000"
+    },
+    {
+      "shard": "full/test-00000-of-00004-4541e1972fe3ed48.parquet",
+      "row": 10,
+      "file_id": "4449269",
+      "file_length": "2656",
+      "sampling_rate": "22050"
+    },
+    {
+      "shard": "full/test-00000-of-00004-4541e1972fe3ed48.parquet",
+      "row": 11,
+      "file_id": "4450779",
+      "file_length": "2168",
+      "sampling_rate": "24000"
+    },
+    {
+      "shard": "full/test-00000-of-00004-4541e1972fe3ed48.parquet",
+      "row": 12,
+      "file_id": "4467079",
+      "file_length": "4474",
+      "sampling_rate": "11025"
+    },
+    {
+      "shard": "full/test-00000-of-00004-4541e1972fe3ed48.parquet",
+      "row": 13,
+      "file_id": "4467717",
+      "file_length": "3793",
+      "sampling_rate": "24000"
+    },
+    {
+      "shard": "full/test-00000-of-00004-4541e1972fe3ed48.parquet",
+      "row": 14,
+      "file_id": "4470663",
+      "file_length": "3543",
+      "sampling_rate": "16000"
+    },
+    {
+      "shard": "full/test-00000-of-00004-4541e1972fe3ed48.parquet",
+      "row": 15,
+      "file_id": "4481601",
+      "file_length": "2515",
+      "sampling_rate": "24000"
+    },
+    {
+      "shard": "full/test-00000-of-00004-4541e1972fe3ed48.parquet",
+      "row": 16,
+      "file_id": "4483296",
+      "file_length": "4281",
+      "sampling_rate": "24000"
+    },
+    {
+      "shard": "full/test-00000-of-00004-4541e1972fe3ed48.parquet",
+      "row": 17,
+      "file_id": "4483623",
+      "file_length": "1686",
+      "sampling_rate": "24000"
+    },
+    {
+      "shard": "full/test-00000-of-00004-4541e1972fe3ed48.parquet",
+      "row": 18,
+      "file_id": "4483668",
+      "file_length": "2795",
+      "sampling_rate": "22050"
+    },
+    {
+      "shard": "full/test-00000-of-00004-4541e1972fe3ed48.parquet",
+      "row": 19,
+      "file_id": "4483678",
+      "file_length": "3397",
+      "sampling_rate": "24000"
+    },
+    {
+      "shard": "full/test-00000-of-00004-4541e1972fe3ed48.parquet",
+      "row": 20,
+      "file_id": "4483680",
+      "file_length": "4034",
+      "sampling_rate": "24000"
+    },
+    {
+      "shard": "full/test-00000-of-00004-4541e1972fe3ed48.parquet",
+      "row": 21,
+      "file_id": "4329526",
+      "file_length": "2104",
+      "sampling_rate": "24000"
+    },
+    {
+      "shard": "full/test-00000-of-00004-4541e1972fe3ed48.parquet",
+      "row": 22,
+      "file_id": "4423872",
+      "file_length": "3281",
+      "sampling_rate": "24000"
+    },
+    {
+      "shard": "full/test-00000-of-00004-4541e1972fe3ed48.parquet",
+      "row": 23,
+      "file_id": "4446796",
+      "file_length": "1682",
+      "sampling_rate": "24000"
+    },
+    {
+      "shard": "full/test-00000-of-00004-4541e1972fe3ed48.parquet",
+      "row": 24,
+      "file_id": "4464164",
+      "file_length": "2880",
+      "sampling_rate": "16000"
+    },
+    {
+      "shard": "full/test-00000-of-00004-4541e1972fe3ed48.parquet",
+      "row": 25,
+      "file_id": "4470570",
+      "file_length": "2048",
+      "sampling_rate": "24000"
+    },
+    {
+      "shard": "full/test-00000-of-00004-4541e1972fe3ed48.parquet",
+      "row": 26,
+      "file_id": "4472895",
+      "file_length": "1490",
+      "sampling_rate": "24000"
+    },
+    {
+      "shard": "full/test-00000-of-00004-4541e1972fe3ed48.parquet",
+      "row": 27,
+      "file_id": "4473238",
+      "file_length": "2430",
+      "sampling_rate": "24000"
+    },
+    {
+      "shard": "full/test-00000-of-00004-4541e1972fe3ed48.parquet",
+      "row": 28,
+      "file_id": "4474955",
+      "file_length": "875",
+      "sampling_rate": "24000"
+    },
+    {
+      "shard": "full/test-00000-of-00004-4541e1972fe3ed48.parquet",
+      "row": 29,
+      "file_id": "4475486",
+      "file_length": "2542",
+      "sampling_rate": "24000"
+    },
+    {
+      "shard": "full/test-00000-of-00004-4541e1972fe3ed48.parquet",
+      "row": 30,
+      "file_id": "4479524",
+      "file_length": "1226",
+      "sampling_rate": "24000"
+    },
+    {
+      "shard": "full/test-00000-of-00004-4541e1972fe3ed48.parquet",
+      "row": 31,
+      "file_id": "4448760",
+      "file_length": "3660",
+      "sampling_rate": "24000"
+    },
+    {
+      "shard": "full/test-00001-of-00004-e6d772bca8e23981.parquet",
+      "row": 0,
+      "file_id": "4466718",
+      "file_length": "5176",
+      "sampling_rate": "24000"
+    },
+    {
+      "shard": "full/test-00001-of-00004-e6d772bca8e23981.parquet",
+      "row": 1,
+      "file_id": "4467071",
+      "file_length": "2667",
+      "sampling_rate": "22050"
+    },
+    {
+      "shard": "full/test-00001-of-00004-e6d772bca8e23981.parquet",
+      "row": 2,
+      "file_id": "4468307",
+      "file_length": "4318",
+      "sampling_rate": "24000"
+    },
+    {
+      "shard": "full/test-00001-of-00004-e6d772bca8e23981.parquet",
+      "row": 3,
+      "file_id": "4469208",
+      "file_length": "3099",
+      "sampling_rate": "44100"
+    },
+    {
+      "shard": "full/test-00001-of-00004-e6d772bca8e23981.parquet",
+      "row": 4,
+      "file_id": "4479741",
+      "file_length": "3665",
+      "sampling_rate": "24000"
+    },
+    {
+      "shard": "full/test-00001-of-00004-e6d772bca8e23981.parquet",
+      "row": 5,
+      "file_id": "4483297",
+      "file_length": "3700",
+      "sampling_rate": "24000"
+    },
+    {
+      "shard": "full/test-00001-of-00004-e6d772bca8e23981.parquet",
+      "row": 6,
+      "file_id": "4483733",
+      "file_length": "3589",
+      "sampling_rate": "24000"
+    },
+    {
+      "shard": "full/test-00001-of-00004-e6d772bca8e23981.parquet",
+      "row": 7,
+      "file_id": "4466607",
+      "file_length": "5180",
+      "sampling_rate": "24000"
+    },
+    {
+      "shard": "full/test-00001-of-00004-e6d772bca8e23981.parquet",
+      "row": 8,
+      "file_id": "4468000",
+      "file_length": "3692",
+      "sampling_rate": "16000"
+    },
+    {
+      "shard": "full/test-00001-of-00004-e6d772bca8e23981.parquet",
+      "row": 9,
+      "file_id": "4482311",
+      "file_length": "5243",
+      "sampling_rate": "24000"
+    },
+    {
+      "shard": "full/test-00001-of-00004-e6d772bca8e23981.parquet",
+      "row": 10,
+      "file_id": "4484088",
+      "file_length": "6576",
+      "sampling_rate": "24000"
+    },
+    {
+      "shard": "full/test-00001-of-00004-e6d772bca8e23981.parquet",
+      "row": 11,
+      "file_id": "4484146",
+      "file_length": "4153",
+      "sampling_rate": "24000"
+    },
+    {
+      "shard": "full/test-00001-of-00004-e6d772bca8e23981.parquet",
+      "row": 12,
+      "file_id": "4484563",
+      "file_length": "5325",
+      "sampling_rate": "16000"
+    },
+    {
+      "shard": "full/test-00001-of-00004-e6d772bca8e23981.parquet",
+      "row": 13,
+      "file_id": "4482249",
+      "file_length": "5226",
+      "sampling_rate": "44100"
+    },
+    {
+      "shard": "full/test-00001-of-00004-e6d772bca8e23981.parquet",
+      "row": 14,
+      "file_id": "4483589",
+      "file_length": "4979",
+      "sampling_rate": "24000"
+    },
+    {
+      "shard": "full/test-00001-of-00004-e6d772bca8e23981.parquet",
+      "row": 15,
+      "file_id": "4483857",
+      "file_length": "4292",
+      "sampling_rate": "24000"
+    },
+    {
+      "shard": "full/test-00001-of-00004-e6d772bca8e23981.parquet",
+      "row": 16,
+      "file_id": "4483912",
+      "file_length": "4033",
+      "sampling_rate": "24000"
+    },
+    {
+      "shard": "full/test-00001-of-00004-e6d772bca8e23981.parquet",
+      "row": 17,
+      "file_id": "4484942",
+      "file_length": "3192",
+      "sampling_rate": "16000"
+    },
+    {
+      "shard": "full/test-00001-of-00004-e6d772bca8e23981.parquet",
+      "row": 18,
+      "file_id": "2020-03-0230487MTN-Ghana-2019-Annual-Results-Call",
+      "file_length": "3057",
+      "sampling_rate": "16000"
+    },
+    {
+      "shard": "full/test-00001-of-00004-e6d772bca8e23981.parquet",
+      "row": 19,
+      "file_id": "2020-Annual-Results-Call-Recording",
+      "file_length": "4385",
+      "sampling_rate": "16000"
+    },
+    {
+      "shard": "full/test-00001-of-00004-e6d772bca8e23981.parquet",
+      "row": 20,
+      "file_id": "MTN-Ghana-2021-Third-Quarter-Results-Call",
+      "file_length": "3900",
+      "sampling_rate": "16000"
+    },
+    {
+      "shard": "full/test-00001-of-00004-e6d772bca8e23981.parquet",
+      "row": 21,
+      "file_id": "mtngh_fy18_call_audio_04032019",
+      "file_length": "3076",
+      "sampling_rate": "16000"
+    },
+    {
+      "shard": "full/test-00001-of-00004-e6d772bca8e23981.parquet",
+      "row": 22,
+      "file_id": "4482110",
+      "file_length": "1398",
+      "sampling_rate": "22050"
+    },
+    {
+      "shard": "full/test-00001-of-00004-e6d772bca8e23981.parquet",
+      "row": 23,
+      "file_id": "4483670",
+      "file_length": "2243",
+      "sampling_rate": "22050"
+    },
+    {
+      "shard": "full/test-00001-of-00004-e6d772bca8e23981.parquet",
+      "row": 24,
+      "file_id": "4479944",
+      "file_length": "3892",
+      "sampling_rate": "44100"
+    },
+    {
+      "shard": "full/test-00001-of-00004-e6d772bca8e23981.parquet",
+      "row": 25,
+      "file_id": "4481221",
+      "file_length": "1236",
+      "sampling_rate": "24000"
+    },
+    {
+      "shard": "full/test-00001-of-00004-e6d772bca8e23981.parquet",
+      "row": 26,
+      "file_id": "4481552",
+      "file_length": "3840",
+      "sampling_rate": "24000"
+    },
+    {
+      "shard": "full/test-00001-of-00004-e6d772bca8e23981.parquet",
+      "row": 27,
+      "file_id": "4482569",
+      "file_length": "3483",
+      "sampling_rate": "24000"
+    },
+    {
+      "shard": "full/test-00001-of-00004-e6d772bca8e23981.parquet",
+      "row": 28,
+      "file_id": "4482613",
+      "file_length": "4022",
+      "sampling_rate": "22050"
+    },
+    {
+      "shard": "full/test-00001-of-00004-e6d772bca8e23981.parquet",
+      "row": 29,
+      "file_id": "4351517",
+      "file_length": "3293",
+      "sampling_rate": "24000"
+    },
+    {
+      "shard": "full/test-00001-of-00004-e6d772bca8e23981.parquet",
+      "row": 30,
+      "file_id": "4426736",
+      "file_length": "2724",
+      "sampling_rate": "22050"
+    },
+    {
+      "shard": "full/test-00002-of-00004-25462b81a4cd9f09.parquet",
+      "row": 0,
+      "file_id": "4453076",
+      "file_length": "3271",
+      "sampling_rate": "16000"
+    },
+    {
+      "shard": "full/test-00002-of-00004-25462b81a4cd9f09.parquet",
+      "row": 1,
+      "file_id": "4468647",
+      "file_length": "2749",
+      "sampling_rate": "16000"
+    },
+    {
+      "shard": "full/test-00002-of-00004-25462b81a4cd9f09.parquet",
+      "row": 2,
+      "file_id": "4468654",
+      "file_length": "4277",
+      "sampling_rate": "24000"
+    },
+    {
+      "shard": "full/test-00002-of-00004-25462b81a4cd9f09.parquet",
+      "row": 3,
+      "file_id": "4468678",
+      "file_length": "5493",
+      "sampling_rate": "11025"
+    },
+    {
+      "shard": "full/test-00002-of-00004-25462b81a4cd9f09.parquet",
+      "row": 4,
+      "file_id": "4468715",
+      "file_length": "6269",
+      "sampling_rate": "11025"
+    },
+    {
+      "shard": "full/test-00002-of-00004-25462b81a4cd9f09.parquet",
+      "row": 5,
+      "file_id": "4483633",
+      "file_length": "3598",
+      "sampling_rate": "16000"
+    },
+    {
+      "shard": "full/test-00002-of-00004-25462b81a4cd9f09.parquet",
+      "row": 6,
+      "file_id": "4469669",
+      "file_length": "7407",
+      "sampling_rate": "44100"
+    },
+    {
+      "shard": "full/test-00002-of-00004-25462b81a4cd9f09.parquet",
+      "row": 7,
+      "file_id": "4470010",
+      "file_length": "1743",
+      "sampling_rate": "16000"
+    },
+    {
+      "shard": "full/test-00002-of-00004-25462b81a4cd9f09.parquet",
+      "row": 8,
+      "file_id": "4481904",
+      "file_length": "3668",
+      "sampling_rate": "24000"
+    },
+    {
+      "shard": "full/test-00002-of-00004-25462b81a4cd9f09.parquet",
+      "row": 9,
+      "file_id": "4482641",
+      "file_length": "3168",
+      "sampling_rate": "16000"
+    },
+    {
+      "shard": "full/test-00002-of-00004-25462b81a4cd9f09.parquet",
+      "row": 10,
+      "file_id": "4483046",
+      "file_length": "1187",
+      "sampling_rate": "22050"
+    },
+    {
+      "shard": "full/test-00002-of-00004-25462b81a4cd9f09.parquet",
+      "row": 11,
+      "file_id": "4483506",
+      "file_length": "4516",
+      "sampling_rate": "22050"
+    },
+    {
+      "shard": "full/test-00002-of-00004-25462b81a4cd9f09.parquet",
+      "row": 12,
+      "file_id": "MP3-A",
+      "file_length": "3783",
+      "sampling_rate": "32000"
+    },
+    {
+      "shard": "full/test-00002-of-00004-25462b81a4cd9f09.parquet",
+      "row": 13,
+      "file_id": "4432298",
+      "file_length": "2643",
+      "sampling_rate": "16000"
+    },
+    {
+      "shard": "full/test-00002-of-00004-25462b81a4cd9f09.parquet",
+      "row": 14,
+      "file_id": "4450488",
+      "file_length": "4321",
+      "sampling_rate": "22050"
+    },
+    {
+      "shard": "full/test-00002-of-00004-25462b81a4cd9f09.parquet",
+      "row": 15,
+      "file_id": "4453085",
+      "file_length": "3586",
+      "sampling_rate": "24000"
+    },
+    {
+      "shard": "full/test-00002-of-00004-25462b81a4cd9f09.parquet",
+      "row": 16,
+      "file_id": "4470253",
+      "file_length": "3819",
+      "sampling_rate": "24000"
+    },
+    {
+      "shard": "full/test-00002-of-00004-25462b81a4cd9f09.parquet",
+      "row": 17,
+      "file_id": "4472403",
+      "file_length": "3545",
+      "sampling_rate": "16000"
+    },
+    {
+      "shard": "full/test-00002-of-00004-25462b81a4cd9f09.parquet",
+      "row": 18,
+      "file_id": "4372696",
+      "file_length": "3649",
+      "sampling_rate": "16000"
+    },
+    {
+      "shard": "full/test-00002-of-00004-25462b81a4cd9f09.parquet",
+      "row": 19,
+      "file_id": "4443871",
+      "file_length": "2644",
+      "sampling_rate": "8000"
+    },
+    {
+      "shard": "full/test-00002-of-00004-25462b81a4cd9f09.parquet",
+      "row": 20,
+      "file_id": "4443920",
+      "file_length": "3391",
+      "sampling_rate": "22050"
+    },
+    {
+      "shard": "full/test-00002-of-00004-25462b81a4cd9f09.parquet",
+      "row": 21,
+      "file_id": "4461799",
+      "file_length": "4589",
+      "sampling_rate": "24000"
+    },
+    {
+      "shard": "full/test-00002-of-00004-25462b81a4cd9f09.parquet",
+      "row": 22,
+      "file_id": "4468639",
+      "file_length": "2569",
+      "sampling_rate": "24000"
+    },
+    {
+      "shard": "full/test-00002-of-00004-25462b81a4cd9f09.parquet",
+      "row": 23,
+      "file_id": "4469291",
+      "file_length": "2023",
+      "sampling_rate": "22050"
+    },
+    {
+      "shard": "full/test-00002-of-00004-25462b81a4cd9f09.parquet",
+      "row": 24,
+      "file_id": "4469590",
+      "file_length": "2703",
+      "sampling_rate": "24000"
+    },
+    {
+      "shard": "full/test-00002-of-00004-25462b81a4cd9f09.parquet",
+      "row": 25,
+      "file_id": "4471586",
+      "file_length": "1259",
+      "sampling_rate": "24000"
+    },
+    {
+      "shard": "full/test-00002-of-00004-25462b81a4cd9f09.parquet",
+      "row": 26,
+      "file_id": "4471809",
+      "file_length": "2189",
+      "sampling_rate": "24000"
+    },
+    {
+      "shard": "full/test-00002-of-00004-25462b81a4cd9f09.parquet",
+      "row": 27,
+      "file_id": "4471961",
+      "file_length": "1695",
+      "sampling_rate": "22050"
+    },
+    {
+      "shard": "full/test-00002-of-00004-25462b81a4cd9f09.parquet",
+      "row": 28,
+      "file_id": "4453225",
+      "file_length": "4307",
+      "sampling_rate": "16000"
+    },
+    {
+      "shard": "full/test-00002-of-00004-25462b81a4cd9f09.parquet",
+      "row": 29,
+      "file_id": "4467434",
+      "file_length": "2893",
+      "sampling_rate": "11025"
+    },
+    {
+      "shard": "full/test-00002-of-00004-25462b81a4cd9f09.parquet",
+      "row": 30,
+      "file_id": "4469075",
+      "file_length": "1621",
+      "sampling_rate": "16000"
+    },
+    {
+      "shard": "full/test-00003-of-00004-514196049d554a43.parquet",
+      "row": 0,
+      "file_id": "4469088",
+      "file_length": "4634",
+      "sampling_rate": "44100"
+    },
+    {
+      "shard": "full/test-00003-of-00004-514196049d554a43.parquet",
+      "row": 1,
+      "file_id": "4420696",
+      "file_length": "3556",
+      "sampling_rate": "24000"
+    },
+    {
+      "shard": "full/test-00003-of-00004-514196049d554a43.parquet",
+      "row": 2,
+      "file_id": "4430051",
+      "file_length": "3772",
+      "sampling_rate": "24000"
+    },
+    {
+      "shard": "full/test-00003-of-00004-514196049d554a43.parquet",
+      "row": 3,
+      "file_id": "4463693",
+      "file_length": "4125",
+      "sampling_rate": "16000"
+    },
+    {
+      "shard": "full/test-00003-of-00004-514196049d554a43.parquet",
+      "row": 4,
+      "file_id": "4481766",
+      "file_length": "4802",
+      "sampling_rate": "22050"
+    },
+    {
+      "shard": "full/test-00003-of-00004-514196049d554a43.parquet",
+      "row": 5,
+      "file_id": "4481967",
+      "file_length": "6217",
+      "sampling_rate": "22050"
+    },
+    {
+      "shard": "full/test-00003-of-00004-514196049d554a43.parquet",
+      "row": 6,
+      "file_id": "4463259",
+      "file_length": "4471",
+      "sampling_rate": "22050"
+    },
+    {
+      "shard": "full/test-00003-of-00004-514196049d554a43.parquet",
+      "row": 7,
+      "file_id": "4466797",
+      "file_length": "5610",
+      "sampling_rate": "24000"
+    },
+    {
+      "shard": "full/test-00003-of-00004-514196049d554a43.parquet",
+      "row": 8,
+      "file_id": "4469184",
+      "file_length": "3552",
+      "sampling_rate": "24000"
+    },
+    {
+      "shard": "full/test-00003-of-00004-514196049d554a43.parquet",
+      "row": 9,
+      "file_id": "4469836",
+      "file_length": "3738",
+      "sampling_rate": "16000"
+    },
+    {
+      "shard": "full/test-00003-of-00004-514196049d554a43.parquet",
+      "row": 10,
+      "file_id": "4482264",
+      "file_length": "4891",
+      "sampling_rate": "24000"
+    },
+    {
+      "shard": "full/test-00003-of-00004-514196049d554a43.parquet",
+      "row": 11,
+      "file_id": "4482609",
+      "file_length": "5489",
+      "sampling_rate": "16000"
+    },
+    {
+      "shard": "full/test-00003-of-00004-514196049d554a43.parquet",
+      "row": 12,
+      "file_id": "4480850",
+      "file_length": "2677",
+      "sampling_rate": "24000"
+    },
+    {
+      "shard": "full/test-00003-of-00004-514196049d554a43.parquet",
+      "row": 13,
+      "file_id": "4482682",
+      "file_length": "4760",
+      "sampling_rate": "24000"
+    },
+    {
+      "shard": "full/test-00003-of-00004-514196049d554a43.parquet",
+      "row": 14,
+      "file_id": "4483320",
+      "file_length": "4429",
+      "sampling_rate": "44100"
+    },
+    {
+      "shard": "full/test-00003-of-00004-514196049d554a43.parquet",
+      "row": 15,
+      "file_id": "4483338",
+      "file_length": "4160",
+      "sampling_rate": "24000"
+    },
+    {
+      "shard": "full/test-00003-of-00004-514196049d554a43.parquet",
+      "row": 16,
+      "file_id": "4452058",
+      "file_length": "3152",
+      "sampling_rate": "16000"
+    },
+    {
+      "shard": "full/test-00003-of-00004-514196049d554a43.parquet",
+      "row": 17,
+      "file_id": "4466251",
+      "file_length": "2683",
+      "sampling_rate": "11025"
+    },
+    {
+      "shard": "full/test-00003-of-00004-514196049d554a43.parquet",
+      "row": 18,
+      "file_id": "4466399",
+      "file_length": "3005",
+      "sampling_rate": "44100"
+    },
+    {
+      "shard": "full/test-00003-of-00004-514196049d554a43.parquet",
+      "row": 19,
+      "file_id": "4471606",
+      "file_length": "3632",
+      "sampling_rate": "24000"
+    },
+    {
+      "shard": "full/test-00003-of-00004-514196049d554a43.parquet",
+      "row": 20,
+      "file_id": "4470684",
+      "file_length": "4696",
+      "sampling_rate": "24000"
+    },
+    {
+      "shard": "full/test-00003-of-00004-514196049d554a43.parquet",
+      "row": 21,
+      "file_id": "4473837",
+      "file_length": "2855",
+      "sampling_rate": "48000"
+    },
+    {
+      "shard": "full/test-00003-of-00004-514196049d554a43.parquet",
+      "row": 22,
+      "file_id": "4474229",
+      "file_length": "3083",
+      "sampling_rate": "24000"
+    },
+    {
+      "shard": "full/test-00003-of-00004-514196049d554a43.parquet",
+      "row": 23,
+      "file_id": "4474327",
+      "file_length": "2940",
+      "sampling_rate": "24000"
+    },
+    {
+      "shard": "full/test-00003-of-00004-514196049d554a43.parquet",
+      "row": 24,
+      "file_id": "4475604",
+      "file_length": "1245",
+      "sampling_rate": "24000"
+    },
+    {
+      "shard": "full/test-00003-of-00004-514196049d554a43.parquet",
+      "row": 25,
+      "file_id": "4483937",
+      "file_length": "3654",
+      "sampling_rate": "24000"
+    },
+    {
+      "shard": "full/test-00003-of-00004-514196049d554a43.parquet",
+      "row": 26,
+      "file_id": "4462231",
+      "file_length": "2480",
+      "sampling_rate": "24000"
+    },
+    {
+      "shard": "full/test-00003-of-00004-514196049d554a43.parquet",
+      "row": 27,
+      "file_id": "4474506",
+      "file_length": "3975",
+      "sampling_rate": "24000"
+    },
+    {
+      "shard": "full/test-00003-of-00004-514196049d554a43.parquet",
+      "row": 28,
+      "file_id": "4485192",
+      "file_length": "3692",
+      "sampling_rate": "24000"
+    },
+    {
+      "shard": "full/test-00003-of-00004-514196049d554a43.parquet",
+      "row": 29,
+      "file_id": "4485206",
+      "file_length": "2842",
+      "sampling_rate": "16000"
+    },
+    {
+      "shard": "full/test-00003-of-00004-514196049d554a43.parquet",
+      "row": 30,
+      "file_id": "4485244",
+      "file_length": "3689",
+      "sampling_rate": "24000"
+    }
+  ],
+  "shards": {
+    "full/test-00000-of-00004-4541e1972fe3ed48.parquet": {
+      "size": 314861522,
+      "sha256": "c21146efeb0ccf7e57d8947f3c56d5f0e5b8467da0c207c38ca6db9f6ca60fd5"
+    },
+    "full/test-00001-of-00004-e6d772bca8e23981.parquet": {
+      "size": 486115846,
+      "sha256": "f1571d78ed15c41b9bb4ea5c1315a5c71a606d3a6bdb85b3118d2fc142e0a8dc"
+    },
+    "full/test-00002-of-00004-25462b81a4cd9f09.parquet": {
+      "size": 405839457,
+      "sha256": "3970867653b91c1a6872a6b35fc9e6e74a6ec52732e991ff5160377a8776637c"
+    },
+    "full/test-00003-of-00004-514196049d554a43.parquet": {
+      "size": 685486323,
+      "sha256": "9063b7779ea27556dcde854db828b8efca15483786e76d02164c021886d07cda"
+    }
+  }
+}

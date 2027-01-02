@@ -52,3 +52,21 @@ Revision Buckeye hiện tại có `s1901b_020.wav` là WAV rỗng (0 mẫu), dù
 Code mới tương thích checkpoint cũ. Nó ghi `skipped` khi WAV rỗng hoặc thời lượng WAV lệch manifest quá 0,5 giây; lỗi tải mạng hoặc định dạng sai khác vẫn dừng để kiểm tra. Một mẫu đã chấm trong checkpoint cũ có thời lượng lệch ngưỡng sẽ được giữ nguyên trong JSONL nhưng loại khỏi WER ở `methods` và liệt kê trong `excluded_duration_mismatch_ids`. `methods_all_scored` giữ WER của tất cả các mẫu từng được chấm, kể cả mẫu nghi vấn; không bao gồm mẫu không thể chấm. Ngưỡng thời lượng là kiểm tra chất lượng thận trọng, không chứng minh transcript sai.
 
 `status=complete` nghĩa là đã xử lý hết manifest; xem thêm `processed_samples`, `scored_samples`, `valid_scored_samples`, `skipped_samples` và các ID bị loại. Dùng cùng một tập hợp mẫu khi so sánh baseline và CD.
+
+## Earnings-22: long-form và context trên Kaggle T4
+
+- Notebook: [`Whisper_CD_Earnings22_Kaggle.ipynb`](Whisper_CD_Earnings22_Kaggle.ipynb).
+- Script: [`evaluate_earnings22.py`](evaluate_earnings22.py).
+- Manifest: [`manifests/earnings22_full_metadata.json`](manifests/earnings22_full_metadata.json).
+
+Notebook dùng cấu hình [`distil-whisper/earnings22`, `full/test`](https://huggingface.co/datasets/distil-whisper/earnings22) tại revision `0a034f9ed86d33a3859d9025d3e621cf243773ab`: 125 bản ghi tiếng Anh dài, có transcript, giấy phép CC-BY-SA-4.0. Bản ghi nguồn được giải mã đầy đủ thành mono 16 kHz và chuyển nguyên vẹn vào pipeline; script không cắt thành các mẫu độc lập. Whisper xử lý audio dài bằng các cửa sổ của chính nó.
+
+Mặc định `SUBSET='quantile13'`: 13 bản ghi chọn **cố định trước theo thứ hạng thời lượng**, khoảng 12,68 giờ theo metadata. Các ID: `4474955`, `4469075`, `4450779`, `4449269`, `4464164`, `4484942`, `4469184`, `4481904`, `4470253`, `4484146`, `4463259`, `4466718`, `4469669`. Đây không phải 13 bản ghi đã xác minh của paper (paper mô tả 13 file/14,3 giờ); không gọi kết quả là tái hiện chính xác bảng paper. `pilot1` chỉ là smoke test trên file ngắn nhất; `all125` chạy đủ 125 file và có thể vượt thời lượng phiên Kaggle.
+
+Mỗi file chạy bốn cấu hình cùng model: `baseline_context`, `cd_context`, `baseline_no_context`, `cd_no_context`. Tất cả dùng Whisper `turbo`, greedy (`temperature=0`, `beam_size=None`), `alpha=1`, `tau=1`, SNR=10 dB, shift=7 giây, seed 42. Bật context là cho phép pipeline dùng văn bản trước; pipeline có thể reset ngữ cảnh trong một số tình huống. Không chọn alpha dựa trên kết quả test. Bốn cấu hình là đối chứng thực nghiệm, không tự chứng minh nguyên nhân từng lỗi.
+
+Bật Internet + T4 trong Kaggle rồi chạy notebook theo thứ tự. File shard tải vào `/kaggle/temp/earnings22-cache`, có kiểm tra SHA-256, tổng tối đa ~1,9 GB. Model, audio và kết quả Earnings-22 không được tự động commit vào repo. Mỗi khi một **cấu hình của một file** hoàn tất, checkpoint JSONL và summary được cập nhật; một cấu hình đang xử lý dở phải chạy lại từ đầu. Trước khi session kết thúc, tải JSONL và summary qua cell cuối hoặc panel Output. Để resume trong session mới, đưa JSONL vào Kaggle Input và điền `RESTORE_CHECKPOINT` đúng đường dẫn; giữ nguyên subset, alpha, GPU, phiên bản phần mềm và code.
+
+WER corpus tính tổng lỗi / tổng số từ reference sau chuẩn hóa của repo. `paired_conditions` và chênh lệch WER chỉ dùng những file đã hoàn tất **cả 4 cấu hình**; `per_condition_completed` cho biết số lượng riêng khi run còn dang dở. `status=partial` không phải kết quả cho toàn bộ subset. Thời gian inference và RTF không gồm tải, giải mã audio hoặc tải model; thứ tự chạy cố định và không chuẩn hóa warm-up, nên thời gian chỉ mang tính mô tả. Chạy 4 cấu hình trên 12,68 giờ audio có thể mất nhiều giờ; một file dài có thể không hoàn thành trước khi Kaggle hết giờ.
+
+Kiểm thử local: một file Earnings-22 nguyên vẹn (`4474955`, 874,72 giây) đã chạy đủ bốn cấu hình với model `tiny` trên CPU; mã kiểm tra lại transcript, số lỗi, WER và resume thành công. Đây là smoke test kỹ thuật một file, không phải kết quả của `turbo`, không phải kết quả 13 file trên Kaggle và không đủ để kết luận về hiệu quả phương pháp.
